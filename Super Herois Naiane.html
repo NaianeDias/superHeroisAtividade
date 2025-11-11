@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Heróis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    /* Div que vai conter todos os heróis */
+    #lista-herois {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    /* Cada herói */
+    .heroi {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .heroi img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .heroi p {
+      margin: 10px 0 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lista de Super Heróis</h1>
+
+  <!-- Div principal onde os heróis serão mostrados -->
+  <div id="lista-herois"></div>
+
+  <script>
+    // URL da API
+    const url = 'https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json';
+
+    // Pega a div onde vai colocar os heróis
+    const listaHerois = document.getElementById('lista-herois');
+
+    // Função que busca os heróis e mostra na tela
+    fetch(url)
+      .then(resposta => resposta.json()) // converte a resposta para JSON
+      .then(dados => {
+        // Para cada herói do JSON
+        dados.forEach(heroi => {
+          // Cria uma div
+          const divHeroi = document.createElement('div');
+          divHeroi.classList.add('heroi');
+
+          // Adiciona imagem e nome
+          divHeroi.innerHTML = `
+            <img src="${heroi.images.sm}" alt="${heroi.name}">
+            <p>${heroi.name}</p>
+          `;
+
+          // Coloca a div dentro da lista
+          listaHerois.appendChild(divHeroi);
+        });
+      })
+      .catch(erro => {
+        console.log('Erro ao carregar os heróis:', erro);
+        listaHerois.innerHTML = '<p>Erro ao carregar os heróis 😢</p>';
+      });
+  </script>
+</body>
+</html>
